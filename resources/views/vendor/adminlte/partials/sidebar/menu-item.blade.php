@@ -17,7 +17,9 @@
 @elseif ($sidebarItemHelper->isSubmenu($item))
 
     {{-- Treeview menu --}}
-    @include('adminlte::partials.sidebar.menu-item-treeview-menu')
+    @if(auth()->user()->hasRole('admin'))
+        @include('adminlte::partials.sidebar.menu-item-treeview-menu')
+    @endif
 
 @elseif ($sidebarItemHelper->isLink($item))
 
