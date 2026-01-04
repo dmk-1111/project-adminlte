@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -22,11 +23,22 @@ Route::middleware(['auth'])->group(function () {
         abort_unless(auth()->user()->hasRole('admin'), 403);
         return view('vendor.adminlte.components.widget.profile-widget');
     });
+    Route::get('/admin/settings/change-password', function () {
+        return view('vendor.adminlte.components.widget.change-password');
+    });
+    Route::get('/employee/create', function () {
+        abort_unless(auth()->user()->hasPermission('create-post'), 403);
+        return view('components.employee.create');
+    });
+
 });
 
 Auth::routes();
 
 Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/employees',[EmployeeController::class,'tableEmp'])->name('emp-list');
 
-Route::view('/admin/settings/change-password', 'vendor.adminlte.components.widget.change-password');
+//Route POST
+Route::post('/create-employees',[EmployeeController::class,'createEmp'])->name('emp-create');
+
 

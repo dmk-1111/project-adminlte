@@ -56,4 +56,12 @@ class User extends Authenticatable
     {
         return $this->roles()->where('slug', $role)->exists();
     }
+
+    public function hasPermission(string $permission): bool
+    {
+        return $this->roles()
+            ->whereHas('permissions', fn ($q) =>
+                $q->where('slug', $permission)
+            )->exists();
+    }
 }
